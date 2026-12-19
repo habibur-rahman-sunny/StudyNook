@@ -27,10 +27,10 @@ const Navbar = () => {
                 </div>
                 {/* Auth - Right */}
                 <div className="hidden items-center justify-end gap-2 md:flex">
-                    <Link href="/login" className="flex items-center gap-1 rounded-md border border-green-800 px-2.5 py-1 text-xs font-medium text-green-800 transition-colors hover:bg-green-50">
+                    <Link href="/signin" className="flex items-center gap-1 rounded-md border border-green-800 px-2.5 py-1 text-xs font-medium text-green-800 transition-colors hover:bg-green-50">
                         <LogIn size={14} /> Login
                     </Link>
-                    <Link href="/register" className="flex items-center gap-1 rounded-md bg-green-800 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-green-900">
+                    <Link href="/signup" className="flex items-center gap-1 rounded-md bg-green-800 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-green-900">
                         <UserPlus size={14} /> Register
                     </Link>
                 </div>

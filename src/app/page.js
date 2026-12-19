@@ -71,12 +71,12 @@ export default function Home() {
           </div>
           <div className="relative">
             <Image
-              src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1200&auto=format&fit=crop"
-              alt="Peaceful study room"
+              src="https://i.ibb.co/Xf6dWcWf/Screenshot-2026-12-19-101302.png"
+              alt="Programming Books"
               width={1200}
               height={800}
               priority
-              className="h-[87.5] w-full rounded-2xl object-cover shadow-xl md:h-[112.5]"
+              className="h-[87.5px] w-full rounded-2xl object-cover shadow-xl md:h-[112.5px]"
             />
             <div className="absolute -bottom-5 -left-4 rounded-xl bg-white p-4 shadow-lg md:-left-8">
               <p className="text-sm font-semibold text-gray-900">A Better Place to Study</p>
