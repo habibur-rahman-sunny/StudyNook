@@ -2,13 +2,14 @@
 const nextConfig = {
   /* config options here */
   images: {
-        remotePatterns: [
-            {
-                protocol: "https",
-                hostname: "i.ibb.co",
-            },
-        ],
-    },
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "i.ibb.co.com",
+        pathname: "/**",
+      },
+    ],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,

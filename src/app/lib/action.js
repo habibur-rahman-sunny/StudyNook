@@ -1,5 +1,5 @@
 "use server";
-
+// Send room data to the backend server using POST request
 export const addRoom = async (roomData) => {
     console.log(roomData);
     try {
@@ -15,5 +15,20 @@ export const addRoom = async (roomData) => {
     } catch (error) {
         console.error("Add Room Error:", error);
         return { success: false, message: "Failed to add room" };
+    }
+};
+
+// Fetch all room data from the backend server using GET request
+export const getRooms = async () => {
+    try {
+        const res = await fetch("http://localhost:5000/rooms");
+        const result = await res.json();
+        return result;
+    } catch (error) {
+        console.error("Get Rooms Error:", error);
+        return {
+            success: false,
+            message: "Failed to get rooms"
+        };
     }
 };

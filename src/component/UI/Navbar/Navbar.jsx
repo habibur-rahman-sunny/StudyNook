@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Home, BedDouble, LogIn, UserPlus } from "lucide-react";
+import { Home, BedDouble, LogIn, UserPlus, Plus } from "lucide-react";
 import ReusableNav from "./ReusableNav";
 import MobileMenu from "./MobileMenu";
 const NavItems = [
     { path: "/", text: "Home", icon: Home },
     { path: "/rooms", text: "Rooms", icon: BedDouble },
+    { path: "/add-rooms", text: "Add Rooms", icon: Plus },
 ];
 const Navbar = () => {
     return (

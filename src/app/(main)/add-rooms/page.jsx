@@ -1,7 +1,7 @@
 "use client";
 
+import { addRoom } from "@/app/lib/action";
 import { Button, TextField, Label, Input, FieldError, TextArea } from "@heroui/react";
-import { addRoom } from "../lib/action";
 import { toast } from "react-toastify";
 
 const AddRoom = () => {
