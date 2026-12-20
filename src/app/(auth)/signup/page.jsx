@@ -21,7 +21,7 @@ const SignUpPage = () => {
                 name: userData.name,
                 email: userData.email,
                 password: userData.password,
-                image: userData.image || undefined
+                image: userData.image
             });
 
             if (error) {
@@ -30,9 +30,11 @@ const SignUpPage = () => {
             }
 
             if (data) {
-                toast.success("Registration successful!");
+                await authClient.signOut();
+
+                toast.success("Registration successful! Please login.");
                 form.reset();
-                router.push("/");
+                router.push("/signin");
             }
         } catch (error) {
             toast.error("Something went wrong!");
@@ -40,9 +42,25 @@ const SignUpPage = () => {
         }
     };
 
+    const handleGoogleRegister = async () => {
+        try {
+            const { error } = await authClient.signIn.social({
+                provider: "google",
+                callbackURL: "/"
+            });
+
+            if (error) {
+                toast.error(error.message);
+            }
+        } catch (error) {
+            toast.error("Google registration failed!");
+            console.error(error);
+        }
+    };
+
     return (
-        <div className="flex min-h-screen items-center justify-center bg-gray-50">
-            <div className="w-96 rounded-xl border-2 bg-white p-6 shadow-md">
+        <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-8">
+            <div className="w-full max-w-md rounded-xl border bg-white p-6 shadow-md">
                 <h1 className="mb-6 text-center text-2xl font-bold">Register</h1>
 
                 <Form className="flex flex-col gap-4" onSubmit={onSubmit}>
@@ -57,12 +75,6 @@ const SignUpPage = () => {
                         isRequired
                         name="email"
                         type="email"
-                        validate={(value) => {
-                            if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)) {
-                                return "Please enter a valid email address";
-                            }
-                            return null;
-                        }}
                     >
                         <Label>Email</Label>
                         <Input placeholder="Enter your email" />
@@ -70,45 +82,70 @@ const SignUpPage = () => {
                     </TextField>
 
                     <TextField
+                        aria-label="Photo URL"
+                        isRequired
+                        name="image"
+                        type="url"
+                    >
+                        <Label>Photo URL</Label>
+                        <Input placeholder="Enter your photo URL" />
+                        <FieldError />
+                    </TextField>
+
+                    <TextField
                         aria-label="Password"
                         isRequired
-                        minLength={8}
                         name="password"
                         type="password"
                         validate={(value) => {
-                            if (value.length < 8) {
-                                return "Password must be at least 8 characters";
+                            if (value.length < 6) {
+                                return "Password must be at least 6 characters";
                             }
                             if (!/[A-Z]/.test(value)) {
                                 return "Password must contain at least one uppercase letter";
                             }
-                            if (!/[0-9]/.test(value)) {
-                                return "Password must contain at least one number";
+                            if (!/[a-z]/.test(value)) {
+                                return "Password must contain at least one lowercase letter";
                             }
                             return null;
                         }}
                     >
                         <Label>Password</Label>
                         <Input placeholder="Enter your password" />
-                        <Description>Must be at least 8 characters with 1 uppercase and 1 number</Description>
+                        <Description>
+                            Minimum 6 characters with at least one uppercase and one lowercase letter.
+                        </Description>
                         <FieldError />
                     </TextField>
 
-                    <TextField aria-label="Photo URL" name="image">
-                        <Label>Photo URL</Label>
-                        <Input placeholder="Enter your photo URL" />
-                        <FieldError />
-                    </TextField>
+                    <Button className="w-full bg-green-800 text-white" type="submit">
+                        <Check /> Register
+                    </Button>
 
-                    <div className="flex justify-center gap-2">
-                        <Button type="reset" variant="secondary">Reset</Button>
-                        <Button className="bg-green-800" type="submit"><Check /> Submit</Button>
+                    <div className="flex items-center gap-3">
+                        <div className="h-px flex-1 bg-gray-200"></div>
+                        <span className="text-sm text-gray-500">OR</span>
+                        <div className="h-px flex-1 bg-gray-200"></div>
                     </div>
 
-                    <div className="text-center text-sm">
-                        Do you have an account?{" "}
-                        <Link href="/signin" className="font-medium text-green-800 hover:underline">Login</Link>
-                    </div>
+                    <Button
+                        className="w-full"
+                        variant="secondary"
+                        type="button"
+                        onPress={handleGoogleRegister}
+                    >
+                        Continue with Google
+                    </Button>
+
+                    <p className="text-center text-sm">
+                        Already have an account?{" "}
+                        <Link
+                            href="/login"
+                            className="font-medium text-green-800 hover:underline"
+                        >
+                            Login
+                        </Link>
+                    </p>
                 </Form>
             </div>
         </div>

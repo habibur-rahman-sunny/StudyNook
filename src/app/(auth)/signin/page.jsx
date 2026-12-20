@@ -1,14 +1,28 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { Check } from "@gravity-ui/icons";
-import { Button, Description, FieldError, Form, Input, Label, TextField } from "@heroui/react";
+import {
+    Button,
+    Description,
+    FieldError,
+    Form,
+    Input,
+    Label,
+    TextField
+} from "@heroui/react";
 import { toast } from "react-toastify";
 import { authClient } from "@/app/lib/auth-client";
 
-const SignInPage = () => {
+const SignInForm = () => {
+    const searchParams = useSearchParams();
+    const callbackURL = searchParams.get("callbackUrl") || "/";
+
     const onSubmit = async (e) => {
         e.preventDefault();
+
         const form = e.currentTarget;
         const formData = new FormData(form);
         const userData = Object.fromEntries(formData.entries());
@@ -18,11 +32,11 @@ const SignInPage = () => {
                 email: userData.email,
                 password: userData.password,
                 rememberMe: true,
-                callbackURL: "/"
+                callbackURL
             });
 
             if (error) {
-                toast.error(error.message);
+                toast.error(error.message || "Invalid email or password");
                 return;
             }
 
@@ -36,10 +50,28 @@ const SignInPage = () => {
         }
     };
 
+    const handleGoogleLogin = async () => {
+        try {
+            const { error } = await authClient.signIn.social({
+                provider: "google",
+                callbackURL
+            });
+
+            if (error) {
+                toast.error(error.message);
+            }
+        } catch (error) {
+            toast.error("Google login failed!");
+            console.error(error);
+        }
+    };
+
     return (
-        <div className="flex min-h-screen items-center justify-center bg-gray-50">
-            <div className="w-96 rounded-xl border-2 bg-white p-6 shadow-md">
-                <h1 className="mb-6 text-center text-2xl font-bold">Login</h1>
+        <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+            <div className="w-full max-w-md rounded-xl border bg-white p-6 shadow-md">
+                <h1 className="mb-6 text-center text-2xl font-bold">
+                    Login
+                </h1>
 
                 <Form className="flex flex-col gap-4" onSubmit={onSubmit}>
                     <TextField
@@ -47,37 +79,68 @@ const SignInPage = () => {
                         isRequired
                         name="email"
                         type="email"
-                        validate={(value) => {
-                            if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)) {
-                                return "Please enter a valid email address";
-                            }
-                            return null;
-                        }}
                     >
                         <Label>Email</Label>
                         <Input placeholder="Enter your email" />
                         <FieldError />
                     </TextField>
 
-                    <TextField aria-label="Password" isRequired minLength={8} name="password" type="password">
+                    <TextField
+                        aria-label="Password"
+                        isRequired
+                        name="password"
+                        type="password"
+                    >
                         <Label>Password</Label>
                         <Input placeholder="Enter your password" />
-                        <Description>Enter your account password</Description>
+                        <Description>
+                            Enter your account password
+                        </Description>
                         <FieldError />
                     </TextField>
 
-                    <div className="flex justify-center gap-2">
-                        <Button type="reset" variant="secondary">Reset</Button>
-                        <Button className="bg-green-800" type="submit"><Check /> Submit</Button>
+                    <Button
+                        className="w-full bg-green-800 text-white"
+                        type="submit"
+                    >
+                        <Check /> Login
+                    </Button>
+
+                    <div className="flex items-center gap-3">
+                        <div className="h-px flex-1 bg-gray-200"></div>
+                        <span className="text-sm text-gray-500">OR</span>
+                        <div className="h-px flex-1 bg-gray-200"></div>
                     </div>
 
-                    <div className="text-center text-sm">
+                    <Button
+                        className="w-full"
+                        variant="secondary"
+                        type="button"
+                        onPress={handleGoogleLogin}
+                    >
+                        Continue with Google
+                    </Button>
+
+                    <p className="text-center text-sm">
                         Do not have an account?{" "}
-                        <Link href="/signup" className="font-medium text-green-800 hover:underline">Register</Link>
-                    </div>
+                        <Link
+                            href="/register"
+                            className="font-medium text-green-800 hover:underline"
+                        >
+                            Register
+                        </Link>
+                    </p>
                 </Form>
             </div>
         </div>
+    );
+};
+
+const SignInPage = () => {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <SignInForm />
+        </Suspense>
     );
 };
 
