@@ -14,3 +14,9 @@ export const getRooms = async () => {
         };
     }
 };
+
+// For get a specific item
+export const getRoomDetails = async (id) => {
+    const res = await fetch(`http://localhost:5000/rooms/${id}`);
+    return res.json();
+};
