@@ -1,21 +1,19 @@
 import { Suspense } from "react";
 import { getRoomDetails } from "@/app/lib/data";
+import RoomDetailsContent from "@/component/PageContent/RoomDetailsComponent/RoomDetailsContent";
 
 const RoomDetails = async ({ params }) => {
     const { id } = await params;
-
     const room = await getRoomDetails(id);
-
-    return (
-        <div>
-            <h1>{room.roomName}</h1>
-        </div>
-    );
+    if (!room) {
+        return <div className="text-center py-20 text-xl font-semibold text-gray-700">Room not found!</div>;
+    }
+    return <RoomDetailsContent room={room} />;
 };
 
 const RoomDetailsPage = ({ params }) => {
     return (
-        <Suspense fallback={<div>Loading room details...</div>}>
+        <Suspense fallback={<div className="text-center py-20 text-lg text-gray-600">Loading room details...</div>}>
             <RoomDetails params={params} />
         </Suspense>
     );

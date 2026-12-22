@@ -1,10 +1,13 @@
 "use client";
 
 import { addRoom } from "@/app/lib/action";
+import { authClient } from "@/app/lib/auth-client";
 import { Button, TextField, Label, Input, FieldError, TextArea } from "@heroui/react";
 import { toast } from "react-toastify";
 
 const AddRoom = () => {
+    const { data: session, isPending } = authClient.useSession();
+
 
     const addRoomWrapper = async (formData) => {
         // const { data, error } = await authClient.token();
@@ -14,6 +17,11 @@ const AddRoom = () => {
         //     return;
         // }
 
+        if (isPending || !session) {
+            toast.error("Please login first!");
+            return;
+        }
+
         const roomData = {
             roomName: formData.get("roomName"),
             description: formData.get("description"),
@@ -21,12 +29,13 @@ const AddRoom = () => {
             floor: formData.get("floor"),
             capacity: Number(formData.get("capacity")),
             hourlyRate: Number(formData.get("hourlyRate")),
-            amenities: formData.getAll("amenities")
+            amenities: formData.getAll("amenities"),
+            userId: session.user.id
         };
 
         // console.log(roomData);
 
-        const result = await addRoom(roomData,);
+        const result = await addRoom(roomData);
 
         if (result.success) {
             toast.success("Room added successfully");

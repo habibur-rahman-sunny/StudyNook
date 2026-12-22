@@ -124,7 +124,7 @@ const SignInForm = () => {
                     <p className="text-center text-sm">
                         Do not have an account?{" "}
                         <Link
-                            href="/register"
+                            href="/signup"
                             className="font-medium text-green-800 hover:underline"
                         >
                             Register
