@@ -2,11 +2,13 @@
 import { useState } from "react";
 import { Button, Modal } from "@heroui/react";
 import { updateRoom } from "@/app/lib/data";
+import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 
 export default function EditRoomModal({ room }) {
     const [isOpen, setIsOpen] = useState(false);
     const [formData, setFormData] = useState({});
-
+    const router = useRouter();
 
     const availableAmenities = ["Whiteboard", "Projector", "Wi-Fi", "Power Outlets", "Quiet Zone", "Air Conditioning"];
 
@@ -40,8 +42,11 @@ export default function EditRoomModal({ room }) {
     const handleSubmit = async () => {
         const result = await updateRoom(room._id, formData);
         if (result.success) {
+            toast.success("Room updated successfully!");
             setIsOpen(false);
-            window.location.reload();
+            router.refresh();
+        } else {
+            toast.error("Failed to update room!");
         }
     };
     const inputStyle = "w-full border border-gray-200 bg-gray-50 rounded-md px-3 py-3 text-sm outline-none focus:border-green-600";

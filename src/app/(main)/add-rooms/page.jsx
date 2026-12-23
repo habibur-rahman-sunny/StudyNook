@@ -3,20 +3,20 @@
 import { addRoom } from "@/app/lib/action";
 import { authClient } from "@/app/lib/auth-client";
 import { Button, TextField, Label, Input, FieldError, TextArea } from "@heroui/react";
+import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
+
 
 const AddRoom = () => {
     const { data: session, isPending } = authClient.useSession();
-
+    const router = useRouter();
 
     const addRoomWrapper = async (formData) => {
         // const { data, error } = await authClient.token();
-
         // if (error || !data?.token) {
         //     toast.error("Please login first to add a room!");
         //     return;
         // }
-
         if (isPending || !session) {
             toast.error("Please login first!");
             return;
@@ -32,13 +32,11 @@ const AddRoom = () => {
             amenities: formData.getAll("amenities"),
             userId: session.user.id
         };
-
-        // console.log(roomData);
-
         const result = await addRoom(roomData);
 
         if (result.success) {
             toast.success("Room added successfully");
+            router.push("/rooms");
         } else {
             toast.error(result.message || "Failed to add room");
         }

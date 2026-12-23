@@ -32,3 +32,16 @@ export const getRooms = async () => {
         };
     }
 };
+
+// Delete room data from database
+export const deleteRoom = async (id) => {
+    try {
+        const res = await fetch(`http://localhost:5000/rooms/${id}`, {
+            method: "DELETE"
+        });
+        return await res.json();
+    } catch (error) {
+        console.error("Delete Room Error:", error);
+        return { success: false };
+    }
+};
