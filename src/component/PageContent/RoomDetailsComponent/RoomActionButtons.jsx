@@ -2,6 +2,7 @@
 import { authClient } from "@/app/lib/auth-client";
 import Link from "next/link";
 import { useState } from "react";
+import EditRoomModal from "./EditRoomModal";
 
 export default function RoomActionButtons({ room }) {
     const { data: session, isPending } = authClient.useSession();
@@ -20,7 +21,7 @@ export default function RoomActionButtons({ room }) {
             {isOwner && (
                 <div className="mt-2 pt-5 border-t border-gray-200 flex flex-col gap-3">
                     <p className="font-semibold text-gray-800">Manage Your Room</p>
-                    <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition">Edit Room</button>
+                    <EditRoomModal room={room}/>
                     <button className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-semibold transition">Delete Room</button>
                 </div>
             )}
