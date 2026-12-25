@@ -42,3 +42,16 @@ export const updateRoom = async (id, formData) => {
         return { success: false };
     }
 };
+
+// Get My Bookings
+export const getMyBookings = async (userId) => {
+    try {
+        const res = await fetch(`http://localhost:5000/my-bookings/${userId}`, {
+            cache: "no-store"
+        });
+        return await res.json();
+    } catch (error) {
+        console.error("Get My Bookings Error:", error);
+        return { success: false, data: [] };
+    }
+};

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Home, BedDouble, Menu, X, LogIn, UserPlus } from "lucide-react";
+import { Home, BedDouble, Menu, X, LogIn, UserPlus, CalendarCheck, Plus } from "lucide-react";
 import ReusableNav from "./ReusableNav";
 
 const NavItems = [
@@ -8,6 +8,8 @@ const NavItems = [
     { path: "/rooms", text: "Rooms", icon: BedDouble },
     { path: "/signin", text: "Sign In", icon: LogIn },
     { path: "/signup", text: "Sign Up", icon: UserPlus },
+    { path: "/add-rooms", text: "Add Rooms", icon: Plus },
+    { path: "/my-bookings", text: "My Bookings", icon: CalendarCheck },
 ];
 
 const MobileMenu = () => {
